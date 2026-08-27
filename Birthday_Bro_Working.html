@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday Bro</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{background:#030306;color:#fff;font-family:Arial,Helvetica,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+.page{position:relative;z-index:2;width:100%;height:100%;display:flex;align-items:center;justify-content:center;padding:20px}
+.card{width:min(92vw,520px);height:min(88vh,720px);border:1px solid rgba(255,255,255,.15);background:rgba(7,7,12,.86);display:flex;align-items:center;justify-content:center;text-align:center;box-shadow:0 0 70px rgba(0,0,0,.9)}
+.content{width:100%;padding:25px;animation:appear .9s ease}
+.hide{display:none!important}
+.kicker{font-size:10px;letter-spacing:6px;color:#777;text-transform:uppercase}
+h1{font-size:clamp(42px,13vw,78px);line-height:.85;margin:20px 0;font-weight:1000;letter-spacing:-4px;text-shadow:3px 0 #00e5ff,-3px 0 #ff1744;animation:glitch 2.8s infinite}
+.line{height:1px;width:100px;margin:25px auto;background:#aaa}
+.wish{font-size:clamp(17px,4.5vw,24px);font-weight:800;line-height:1.55;letter-spacing:1px}
+.note{font-size:11px;color:#777;margin-top:18px;line-height:1.7;letter-spacing:2px}
+button{cursor:pointer;color:#fff;background:#0b0b12;border:1px solid rgba(255,255,255,.25);padding:14px 24px;font-size:10px;font-weight:900;letter-spacing:3px;margin-top:28px}
+button:active{transform:scale(.96)}
+#intro{position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#030306}
+#intro button{background:#fff;color:#030306;border:0}
+.secret{position:fixed;z-index:10;inset:0;background:rgba(2,2,5,.96);display:flex;align-items:center;justify-content:center;text-align:center;padding:25px}
+.secretBox{width:min(90vw,430px);padding:45px 20px;border:1px solid rgba(255,255,255,.2);box-shadow:0 0 80px #000}
+.secretTitle{font-size:10px;letter-spacing:6px;color:#777;margin-bottom:28px}
+.secretText{font-size:clamp(25px,8vw,44px);font-weight:1000;text-shadow:3px 0 #00e5ff,-3px 0 #ff1744}
+@keyframes appear{from{opacity:0;transform:translateY(25px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes glitch{0%,18%,22%,62%,65%,100%{transform:none;opacity:1}19%{transform:translateX(-4px);opacity:.5}21%{transform:translateX(4px);opacity:.8}63%{transform:translateX(3px);opacity:.4}}
+</style>
+</head>
+<body>
+<canvas id="canvas"></canvas>
+
+<div id="intro">
+  <div class="kicker">A MESSAGE FOR YUSHA</div>
+  <button id="startBtn">OPEN</button>
+</div>
+
+<div class="page">
+  <div class="card">
+    <div id="main" class="content hide">
+      <div class="kicker">TODAY IS YOUR DAY • YUSHA</div>
+      <h1>HAPPY<br>BIRTHDAY<br>BRO</h1>
+      <div class="line"></div>
+      <div class="wish">
+        YUSHA, THIS ONE'S FOR YOU.<br>WISHING YOU<br>
+        MORE WINS.<br>
+        MORE MEMORIES.<br>
+        MORE CHAOS. 😂
+      </div>
+      <div class="note">
+        — FROM HEX —<br>KEEP SMILING.<br>
+        KEEP GRINDING.<br>
+        AND NEVER LOSE YOUR VIBE.
+      </div>
+      <button id="secretBtn">ONE LAST THING →</button>
+    </div>
+  </div>
+</div>
+
+<div id="secret" class="secret hide">
+  <div class="secretBox">
+    <div class="secretTitle">⚠ CLASSIFIED MESSAGE ⚠</div>
+    <div class="secretText">BSDK BAAZ AJA.. 🙃</div>
+    <button id="closeBtn">CLOSE</button>
+  </div>
+</div>
+
+<script>
+const canvas=document.getElementById("canvas");
+const ctx=canvas.getContext("2d");
+let W=0,H=0,stars=[];
+
+function resize(){
+  const d=Math.min(window.devicePixelRatio||1,2);
+  W=canvas.width=window.innerWidth*d;
+  H=canvas.height=window.innerHeight*d;
+  canvas.style.width=window.innerWidth+"px";
+  canvas.style.height=window.innerHeight+"px";
+  stars=[];
+  for(let i=0;i<90;i++){
+    stars.push({x:Math.random()*W,y:Math.random()*H,s:Math.random()*2+.5,v:Math.random()*.7+.15});
+  }
+}
+function animate(){
+  ctx.fillStyle="#030306";
+  ctx.fillRect(0,0,W,H);
+  for(const s of stars){
+    s.y+=s.v;
+    if(s.y>H){s.y=-5;s.x=Math.random()*W}
+    ctx.fillStyle="rgba(255,255,255,.45)";
+    ctx.fillRect(s.x,s.y,s.s,s.s);
+  }
+  requestAnimationFrame(animate);
+}
+window.addEventListener("resize",resize);
+resize();
+animate();
+
+const intro=document.getElementById("intro");
+const main=document.getElementById("main");
+const secret=document.getElementById("secret");
+
+document.getElementById("startBtn").addEventListener("click",function(){
+  intro.classList.add("hide");
+  main.classList.remove("hide");
+});
+
+document.getElementById("secretBtn").addEventListener("click",function(){
+  secret.classList.remove("hide");
+});
+
+document.getElementById("closeBtn").addEventListener("click",function(){
+  secret.classList.add("hide");
+});
+</script>
+</body>
+</html>
